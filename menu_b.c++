@@ -1,14 +1,17 @@
+//menu_b.c++
 #include <iostream>
 #include "menu_h.h++"
+
+#include "output_h.h++"
 #include "input_h.h++"
 using namespace std;
 
 void tampilkanMenu()
 {
     int pilihan;
-    int jumlahData = 0;
     laundry cuci[100];
     tanggal date[100];
+    int jumlahData = bukaFile(cuci, date, 100);
     do
     {
         cout << "\n\n=== SISTEM LAUNDRY ===\n";
@@ -25,13 +28,15 @@ void tampilkanMenu()
 
         switch (pilihan)
         {
-        case 1: 
-            tanggalCuci(&cuci[jumlahData],&date[jumlahData], jumlahData);
-            inputCuci(&cuci[jumlahData],&date[jumlahData], jumlahData);
-            fakturLaundry(&cuci[jumlahData],&date[jumlahData], jumlahData);
+        case 1:
+            tanggalCuci(cuci, date, jumlahData);
+            inputCuci(cuci, date, jumlahData);
+            fakturLaundry(cuci, date, jumlahData);
+            simpanData(cuci, date, jumlahData);
             jumlahData++;
             break;
         case 2:
+            infoTransaksi(cuci, date, jumlahData);
             break;
         case 3:
             break;
@@ -40,6 +45,7 @@ void tampilkanMenu()
         case 5:
             break;
         case 6:
+            laporanTanggal(cuci, date, jumlahData);
             break;
         case 0:
             break;
