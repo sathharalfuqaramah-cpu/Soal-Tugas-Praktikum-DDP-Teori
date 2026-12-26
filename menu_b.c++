@@ -35,18 +35,22 @@ void tampilkanMenu()
             simpanData(cuci, date, jumlahData);
             jumlahData++;
             break;
+
         case 2:
             infoTransaksi(cuci, date, jumlahData);
             break;
+
         case 3:
             break;
         case 4:
             break;
         case 5:
             break;
+            
         case 6:
             laporanTanggal(cuci, date, jumlahData);
             break;
+
         case 0:
             break;
         }

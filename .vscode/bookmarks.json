@@ -1,0 +1,209 @@
+{
+	"files": [
+		{
+			"path": "input_b.c++",
+			"bookmarks": [
+				{
+					"line": 9,
+					"column": 62,
+					"label": "TANGGAL LAUNDRY"
+				},
+				{
+					"line": 12,
+					"column": 25,
+					"label": "└  Input Tahun"
+				},
+				{
+					"line": 15,
+					"column": 25,
+					"label": "     └  Validasi Tahun"
+				},
+				{
+					"line": 25,
+					"column": 25,
+					"label": "└  Input Bulan"
+				},
+				{
+					"line": 28,
+					"column": 25,
+					"label": "     └  Validasi Bulan"
+				},
+				{
+					"line": 39,
+					"column": 25,
+					"label": "└  Input Hari"
+				},
+				{
+					"line": 42,
+					"column": 56,
+					"label": "     └  Validasi Tanggal"
+				},
+				{
+					"line": 76,
+					"column": 0,
+					"label": ""
+				},
+				{
+					"line": 77,
+					"column": 60,
+					"label": "DATA TRANSAKSI"
+				},
+				{
+					"line": 80,
+					"column": 39,
+					"label": "└  Output No. Tabel"
+				},
+				{
+					"line": 82,
+					"column": 30,
+					"label": "└  Input No. Transaksi"
+				},
+				{
+					"line": 95,
+					"column": 4,
+					"label": "└  Input Nama Pelanggan"
+				},
+				{
+					"line": 99,
+					"column": 14,
+					"label": "└  Input Layanan"
+				},
+				{
+					"line": 102,
+					"column": 10,
+					"label": "     └  Validasi Layanan"
+				},
+				{
+					"line": 137,
+					"column": 14,
+					"label": "└  Output Total Biaya"
+				}
+			]
+		},
+		{
+			"path": "output_b.c++",
+			"bookmarks": [
+				{
+					"line": 8,
+					"column": 12,
+					"label": "FILE"
+				},
+				{
+					"line": 20,
+					"column": 0,
+					"label": ""
+				},
+				{
+					"line": 21,
+					"column": 12,
+					"label": "OUTPUT FAKTUR LAUNDRY"
+				},
+				{
+					"line": 27,
+					"column": 12,
+					"label": "└  Output No. Transaksi"
+				},
+				{
+					"line": 29,
+					"column": 4,
+					"label": "└ Output  Tanggal Terima"
+				},
+				{
+					"line": 35,
+					"column": 4,
+					"label": "└  Output Nama Pelanggan"
+				},
+				{
+					"line": 40,
+					"column": 16,
+					"label": "└  Output Head Tabel"
+				},
+				{
+					"line": 49,
+					"column": 3,
+					"label": "     └  Validasi ket. Total Biaya"
+				},
+				{
+					"line": 82,
+					"column": 9,
+					"label": "     └  Output Total Berat"
+				},
+				{
+					"line": 90,
+					"column": 3,
+					"label": "└  Input Status"
+				},
+				{
+					"line": 93,
+					"column": 3,
+					"label": "└  Validasi Tanggal Penerimaan"
+				},
+				{
+					"line": 121,
+					"column": 3,
+					"label": "     └  Output Tgl Penerimaan"
+				},
+				{
+					"line": 129,
+					"column": 0,
+					"label": ""
+				},
+				{
+					"line": 130,
+					"column": 5,
+					"label": "OUTPUT SEMUA TRANSAKSI"
+				},
+				{
+					"line": 136,
+					"column": 4,
+					"label": "└  Output Head Tabel"
+				},
+				{
+					"line": 146,
+					"column": 4,
+					"label": "└  Output Isi Tabel"
+				},
+				{
+					"line": 176,
+					"column": 0,
+					"label": ""
+				},
+				{
+					"line": 177,
+					"column": 5,
+					"label": "OUTPUT LAPORAN RENTANG TANGGAL"
+				},
+				{
+					"line": 189,
+					"column": 4,
+					"label": "└  Output Periode Tgl Laundry"
+				},
+				{
+					"line": 200,
+					"column": 4,
+					"label": "└  Output Head Tabel"
+				},
+				{
+					"line": 211,
+					"column": 4,
+					"label": "└  Output isi tabel"
+				},
+				{
+					"line": 225,
+					"column": 4,
+					"label": "└  Validasi Biaya masing\" Layanan"
+				},
+				{
+					"line": 237,
+					"column": 4,
+					"label": "     └  Tot masing\" Layanan"
+				},
+				{
+					"line": 246,
+					"column": 0,
+					"label": ""
+				}
+			]
+		}
+	]
+}

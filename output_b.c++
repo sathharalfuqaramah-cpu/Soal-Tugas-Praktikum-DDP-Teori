@@ -19,6 +19,115 @@ int bukaFile(laundry *cuci, tanggal *date, int jumlahData)
     return Data;
 }
 
+void fakturLaundry(laundry *cuci, tanggal *date, int jumlahData)
+{
+    cout << "\n\n================================================================\n";
+    cout << "                  FAKTUR PENERIMAAN LAUNDRY\n";
+    cout << "================================================================\n";
+
+    cout << left << setw(20) << setfill(' ') << "No. Transaksicuci" << ": " << cuci[jumlahData].noTransaksi << "\n";
+
+    cout << left << setw(20) << setfill(' ') << "Tanggal Terima"
+         << ": " << right << setfill('0')
+         << setw(2) << date[jumlahData].day << "-"
+         << setw(2) << date[jumlahData].month << "-"
+         << date[jumlahData].year << "\n";
+
+    cout << left << setw(20) << setfill(' ') << "Nama Pelanggan"
+         << ": " << cuci[jumlahData].namaPelanggan << "\n";
+
+    cout << "----------------------------------------------------------------\n";
+
+    cout << left
+         << setw(5) << " No. "
+         << setw(20) << "Layanan"
+         << setw(15) << "Berat (Kg)"
+         << setw(15) << "Harga/Kg"
+         << setw(15) << "Subtotal" << "\n";
+
+    cout << "----------------------------------------------------------------\n";
+
+    if (cuci[jumlahData].pilihan == 1) // Jika Layanan : Cuci Saja
+    { 
+        cout << setw(5) << jumlahData + 1
+             << setw(20) << "Cuci Saja"
+             << setw(15) << cuci[jumlahData].kgCuciSaja
+             << setw(15) << "Rp. 8000"
+             << "Rp." << setw(15) << cuci[jumlahData].totalBiaya << "\n";
+    }
+    else if (cuci[jumlahData].pilihan == 2) // Jika Layanan : Cuci + Setrika
+    {
+        cout << setw(5) << jumlahData + 1
+             << setw(20) << "Cuci & Setrika"
+             << setw(15) << cuci[jumlahData].kgCuciSetrika
+             << setw(15) << "Rp. 10000"
+             << "Rp." << setw(15) << cuci[jumlahData].totalBiaya << "\n";
+    }
+    else // Jika Layanan : Cuci Saja & Cuci + Setrika
+    {
+        cout << setw(5) << jumlahData + 1
+             << setw(20) << "Cuci Saja"
+             << setw(15) << cuci[jumlahData].kgCuciSaja
+             << setw(15) << "Rp. 8000"
+             << "Rp." << setw(15) << cuci[jumlahData].kgCuciSaja * 8000 << "\n";
+
+        cout << setw(5) << jumlahData + 2
+             << setw(20) << "Cuci & Setrika"
+             << setw(15) << cuci[jumlahData].kgCuciSetrika
+             << setw(15) << "Rp. 10000"
+             << "Rp." << setw(15) << cuci[jumlahData].kgCuciSetrika * 10000 << "\n";
+    }
+
+    cout << "----------------------------------------------------------------\n";
+
+    cout << setw(25) << "Total Berat: "
+         << left << setw(15)
+         << cuci[jumlahData].kgCuciSaja + cuci[jumlahData].kgCuciSetrika
+         << setw(15) << "Total Biaya: "
+         << "Rp." << left << setw(15) << cuci[jumlahData].totalBiaya << "\n";
+
+    cout << "----------------------------------------------------------------\n";
+
+    cout << left << setw(20) << "Status" << ": ";
+    cin >> cuci[jumlahData].status;
+
+    int kerja = 2;
+    int d = date[jumlahData].day;
+    int m = date[jumlahData].month;
+    int y = date[jumlahData].year;
+    int jumlahHari = 31;
+
+    if (m == 4 || m == 6 || m == 9 || m == 11)
+    {
+        jumlahHari = 30;
+    }
+    else if (m == 2)
+    {
+        jumlahHari = 29;
+    }
+
+    d += kerja;
+    if (d > jumlahHari)
+    {
+        d -= jumlahHari;
+        m++;
+
+        if (m > 12)
+        {
+            m = 1;
+            y++;
+        }
+    }
+
+    cout << left << setfill(' ') << setw(20) << "Estimasi Selesai"
+         << ": " << right << setfill('0')
+         << setw(2) << d << "-"
+         << setw(2) << m << "-"
+         << y << setfill(' ') << "\n";
+
+    cout << "================================================================\n";
+}
+
 void infoTransaksi(laundry *cuci, tanggal *date, int jumlahData)
 {
     cout << "Seluruh Transaksi" << "\n\n";
@@ -65,10 +174,10 @@ void infoTransaksi(laundry *cuci, tanggal *date, int jumlahData)
     }
 }
 
-// LAPORAN RENTANG TANGGAL
+
 void laporanTanggal(laundry *cuci, tanggal *date, int jumlahData)
 {
-    if (jumlahData <= 0)
+    if (jumlahData <= 0) // Jika Data Kosong
     {
         cout << "Belum ada data transaksi.\n";
         return;
