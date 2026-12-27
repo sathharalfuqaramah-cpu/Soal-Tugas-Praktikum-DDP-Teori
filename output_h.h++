@@ -7,4 +7,5 @@
 int bukaFile (laundry *cuci, tanggal *date, int jumlahData);
 void laporanTanggal(laundry *cuci, tanggal *date, int jumlahData);
 void infoTransaksi(laundry *cuci, tanggal *date, int jumlahData);
+void cariTransaksi(laundry *cuci, tanggal *date, int jumlahData);
 #endif

@@ -2,6 +2,7 @@
 #include <iostream>
 #include <fstream>
 #include <iomanip>
+#include <cstring>
 #include "output_h.h++"
 
 using namespace std;
@@ -48,7 +49,7 @@ void fakturLaundry(laundry *cuci, tanggal *date, int jumlahData)
     cout << "----------------------------------------------------------------\n";
 
     if (cuci[jumlahData].pilihan == 1) // Jika Layanan : Cuci Saja
-    { 
+    {
         cout << setw(5) << jumlahData + 1
              << setw(20) << "Cuci Saja"
              << setw(15) << cuci[jumlahData].kgCuciSaja
@@ -88,8 +89,7 @@ void fakturLaundry(laundry *cuci, tanggal *date, int jumlahData)
 
     cout << "----------------------------------------------------------------\n";
 
-    cout << left << setw(20) << "Status" << ": ";
-    cin >> cuci[jumlahData].status;
+    cout << left << setw(20) << "Status" << ": " << cuci[jumlahData].status << "\n";
 
     int kerja = 2;
     int d = date[jumlahData].day;
@@ -174,7 +174,6 @@ void infoTransaksi(laundry *cuci, tanggal *date, int jumlahData)
     }
 }
 
-
 void laporanTanggal(laundry *cuci, tanggal *date, int jumlahData)
 {
     if (jumlahData <= 0) // Jika Data Kosong
@@ -223,10 +222,10 @@ void laporanTanggal(laundry *cuci, tanggal *date, int jumlahData)
     }
     cout << "---------------------------------------------------------------------------------------------------------------------\n";
 
-    int totalCS = 0;
-    int totalCSS = 0;
-    int totalB = 0;
-    int totalBY = 0;
+    float totalCS = 0;
+    float totalCSS = 0;
+    float totalB = 0;
+    float totalBY = 0;
     for (int i = 0; i < jumlahData; i++)
     {
         totalCS += cuci[i].kgCuciSaja;
@@ -243,4 +242,28 @@ void laporanTanggal(laundry *cuci, tanggal *date, int jumlahData)
          << setw(10) << "Rp. " << totalBY << "\n";
 
     cout << "---------------------------------------------------------------------------------------------------------------------\n";
+}
+
+void cariTransaksi(laundry *cuci, tanggal *date, int jumlahData)
+{
+    char nmrTransaksi[20];
+    bool transaksi = false;
+    cout << "Masukkan Nomor Transaksi: ";
+    cin >> nmrTransaksi;
+
+    for (int i = 0; i < jumlahData; i++)
+    {
+        if (strcmp(nmrTransaksi, cuci[i].noTransaksi) == 0)
+        {
+            fakturLaundry(cuci, date, i);
+
+            transaksi = true;
+            break;
+        }
+
+        if (!transaksi)
+        {
+            cout << "Nomor Transaksi Tidak Ditemukan\n";
+        }
+    }
 }

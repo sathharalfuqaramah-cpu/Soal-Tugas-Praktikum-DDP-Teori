@@ -139,6 +139,8 @@ void inputCuci(laundry *cuci, tanggal *date, int jumlahData)
     }
 
     cout << "Total Biaya: Rp. " << cuci[jumlahData].totalBiaya;
+    cout << "Status: \n";
+    cin >> cuci[jumlahData].status; 
 }
 
 void simpanData(laundry *cuci, tanggal *date, int jumlahData)

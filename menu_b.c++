@@ -1,4 +1,4 @@
-//menu_b.c++
+// menu_b.c++
 #include <iostream>
 #include "menu_h.h++"
 
@@ -41,12 +41,13 @@ void tampilkanMenu()
             break;
 
         case 3:
+            cariTransaksi(cuci, date, jumlahData);
             break;
         case 4:
             break;
         case 5:
             break;
-            
+
         case 6:
             laporanTanggal(cuci, date, jumlahData);
             break;

@@ -84,52 +84,52 @@
 			"path": "output_b.c++",
 			"bookmarks": [
 				{
-					"line": 8,
+					"line": 9,
 					"column": 12,
 					"label": "FILE"
 				},
 				{
-					"line": 20,
+					"line": 21,
 					"column": 0,
 					"label": ""
 				},
 				{
-					"line": 21,
+					"line": 22,
 					"column": 12,
 					"label": "OUTPUT FAKTUR LAUNDRY"
 				},
 				{
-					"line": 27,
+					"line": 28,
 					"column": 12,
 					"label": "└  Output No. Transaksi"
 				},
 				{
-					"line": 29,
+					"line": 30,
 					"column": 4,
 					"label": "└ Output  Tanggal Terima"
 				},
 				{
-					"line": 35,
+					"line": 36,
 					"column": 4,
 					"label": "└  Output Nama Pelanggan"
 				},
 				{
-					"line": 40,
+					"line": 41,
 					"column": 16,
 					"label": "└  Output Head Tabel"
 				},
 				{
-					"line": 49,
+					"line": 50,
 					"column": 3,
 					"label": "     └  Validasi ket. Total Biaya"
 				},
 				{
-					"line": 82,
+					"line": 83,
 					"column": 9,
 					"label": "     └  Output Total Berat"
 				},
 				{
-					"line": 90,
+					"line": 91,
 					"column": 3,
 					"label": "└  Input Status"
 				},
@@ -164,42 +164,42 @@
 					"label": "└  Output Isi Tabel"
 				},
 				{
-					"line": 176,
+					"line": 175,
 					"column": 0,
 					"label": ""
 				},
 				{
-					"line": 177,
+					"line": 176,
 					"column": 5,
 					"label": "OUTPUT LAPORAN RENTANG TANGGAL"
 				},
 				{
-					"line": 189,
+					"line": 188,
 					"column": 4,
 					"label": "└  Output Periode Tgl Laundry"
 				},
 				{
-					"line": 200,
+					"line": 199,
 					"column": 4,
 					"label": "└  Output Head Tabel"
 				},
 				{
-					"line": 211,
+					"line": 210,
 					"column": 4,
 					"label": "└  Output isi tabel"
 				},
 				{
-					"line": 225,
+					"line": 224,
 					"column": 4,
 					"label": "└  Validasi Biaya masing\" Layanan"
 				},
 				{
-					"line": 237,
+					"line": 236,
 					"column": 4,
 					"label": "     └  Tot masing\" Layanan"
 				},
 				{
-					"line": 246,
+					"line": 245,
 					"column": 0,
 					"label": ""
 				}
