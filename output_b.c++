@@ -3,7 +3,8 @@
 #include <fstream>
 #include <iomanip>
 #include <cstring>
-#include "output_h.h++"
+#include <sstream>
+#include "output_h.h"
 
 using namespace std;
 
@@ -266,4 +267,93 @@ void cariTransaksi(laundry *cuci, tanggal *date, int jumlahData)
             cout << "Nomor Transaksi Tidak Ditemukan\n";
         }
     }
+}
+
+void laporanharian(laundry *cuci, tanggal *date, int jumlahData)
+{
+    ifstream file("transaksi.dat", ios::binary);
+
+    if(!file)
+    {
+        cout << "\nGagal membuka file transaksi.dat\n";
+        return;
+    }
+
+    char tglcari[15];
+    cout << "\n---------- Laporan Transaksi Harian ----------\n";
+    cout << "Masukkan Tanggal (DD-MM-YYYY) : ";
+    cin >> tglcari;
+    
+    int dcari = 0;
+    int mcari = 0;
+    int ycari = 0;
+    if(sscanf(tglcari, "%d-%d-%d", &dcari, &mcari, &ycari) !=3)
+    {
+    	cout << "Format Tanggal Tidak Valid, Gunakan Format (DD-MM-YYYY)\n";
+    	file.close();
+    	return;
+	}
+
+    laundry l;
+    tanggal t;
+    bool adaData = false;
+    int jumlahTransaksi = 0;
+    double totalomset = 0;
+    
+
+    cout << "\n===========================================================================================================";
+    cout << "\n                                      Laporan Transaksi Harian                                             \n";
+    cout << "===========================================================================================================\n";
+	cout << left << setfill(' ');
+    cout << left << setw(5) << "No.";
+    cout << left << setw(12) << "Tanggal";
+    cout << left << setw(18) << "No. Transaksi";
+    cout << left << setw(20) << "Pelanggan";
+    cout << left << setw(29) << "Layanan";
+    cout << left << setw(15) << "Total Belanja";
+    cout << left << setw(11) << "Status" << "\n";
+    cout << "-----------------------------------------------------------------------------------------------------------\n";
+    
+    while(file.read((char*)&l, sizeof(laundry)) && file.read((char*)&t, sizeof(tanggal)))
+    {
+        if(t.day == dcari && t.month == mcari && t.year == ycari)
+        {
+            adaData = true;
+            jumlahTransaksi = jumlahTransaksi + 1;
+            totalomset = totalomset + l.totalBiaya;
+            
+            cout << left << setfill(' ');
+            cout << left << setw(5) << jumlahTransaksi;
+            
+            cout << right << setfill('0') << setw(2) << t.day << "-" << setw(2) << t.month << "-";
+            cout << left << setfill(' ') << setw(6) << t.year;
+            cout << left << setw(18) << l.noTransaksi;
+            cout << left << setw(20) << l.namaPelanggan;
+            
+            if(l.pilihan == 1)
+            {
+            	cout << left << setw(29) << "Cuci Saja";
+			} else if(l.pilihan == 2)
+			{
+				cout << left << setw(29) << "Cuci & Setrika";
+			} else 
+			{
+				cout << left << setw(29) << "Cuci + Setrika";
+			}
+			cout << left << setw(15) << fixed << setprecision(0) << l.totalBiaya;
+			cout << left << setw(10) << l.status << "\n";
+			cout << "\n-----------------------------------------------------------------------------------------------------------\n";
+            
+        }
+    }
+    file.close();
+    
+	if(!adaData)
+    {
+        cout << "          Tidak Ada Transaksi Pada Tanggal Tersebut          \n";
+        return;
+    }
+    cout << "Total Transaksi : " << jumlahTransaksi << "\n";
+    cout << "Total Omset : Rp " << fixed << setprecision(0) << totalomset << "\n";
+
 }
