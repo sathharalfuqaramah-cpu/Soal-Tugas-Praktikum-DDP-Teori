@@ -8,8 +8,8 @@ struct laundry
     char noTransaksi[20];
     char tanggal[11];
     char namaPelanggan[50];
-    float kgCuciSaja = 0;
-    float kgCuciSetrika = 0;
+    float kgCuciSaja;
+    float kgCuciSetrika;
     double totalBiaya;
     char status[10];
     int pilihan;
