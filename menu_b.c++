@@ -1,9 +1,9 @@
 // menu_b.c++
 #include <iostream>
-#include "menu_h.h++"
+#include "menu_h.h"
 
-#include "output_h.h++"
-#include "input_h.h++"
+#include "output_h.h"
+#include "input_h.h"
 using namespace std;
 
 void tampilkanMenu()
@@ -44,8 +44,11 @@ void tampilkanMenu()
             cariTransaksi(cuci, date, jumlahData);
             break;
         case 4:
+        	ubahstatus(cuci, date, jumlahData);
+        	jumlahData = bukaFile(cuci, date, 100);
             break;
         case 5:
+        	laporanharian(cuci, date, jumlahData);
             break;
 
         case 6:
