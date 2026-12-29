@@ -3,7 +3,8 @@
 #include <iomanip>
 #include <cstring>
 #include <fstream>
-#include "input_h.h++"
+#include <sstream>
+#include "input_h.h"
 
 using namespace std;
 
@@ -23,7 +24,7 @@ void tanggalCuci(laundry *cuci, tanggal *date, int jumlahData)
         }
     }
 
-    cout << "Bulan   : ";
+    cout << "Bulan (masukkan dengan angka) : ";
     cin >> date[jumlahData].month;
 
     if (date[jumlahData].month > 12)
@@ -80,7 +81,7 @@ void inputCuci(laundry *cuci, tanggal *date, int jumlahData)
 
     cout << "\nNo: " << jumlahData + 1;
 
-    cout << "No. Transaksi: ";
+    cout << "\nNo. Transaksi: ";
     ostringstream noTransaksi;
     noTransaksi << "L"
                 << date[jumlahData].year
@@ -89,7 +90,6 @@ void inputCuci(laundry *cuci, tanggal *date, int jumlahData)
                 << setw(2) << date[jumlahData].day
                 << setw(3) << jumlahData + 1;
     strcpy(cuci[jumlahData].noTransaksi, noTransaksi.str().c_str());
-    cout << "\n";
     cout << cuci[jumlahData].noTransaksi;
     cout << "\n";
 
@@ -138,8 +138,8 @@ void inputCuci(laundry *cuci, tanggal *date, int jumlahData)
         cuci[jumlahData].totalBiaya = (cuci[jumlahData].kgCuciSaja * 8000) + (cuci[jumlahData].kgCuciSetrika * 10000);
     }
 
-    cout << "Total Biaya: Rp. " << cuci[jumlahData].totalBiaya;
-    cout << "Status: \n";
+    cout << "Total Biaya: Rp. " << cuci[jumlahData].totalBiaya << "\n";
+    cout << "Status: ";
     cin >> cuci[jumlahData].status; 
 }
 
@@ -150,5 +150,74 @@ void simpanData(laundry *cuci, tanggal *date, int jumlahData)
     file.write((char *)&cuci[jumlahData], sizeof(laundry));
     file.write((char *)&date[jumlahData], sizeof(tanggal));
 
+    file.close();
+}
+
+void ubahstatus(laundry *cuci, tanggal *date, int jumlahData)
+{
+    fstream file("transaksi.dat", ios::in | ios::out | ios::binary);
+
+    if(!file)
+    {
+        cout << "Gagal Membuka file transaksi.dat!\n";
+        return;
+    }
+
+    char nocari[20];
+    cout << "\n----------------------- Mengubah Status -----------------------\n";
+    cout << "Masukkan No. Transaksasi yang ingin diubah : ";
+    cin >> nocari;
+
+    laundry l;
+    bool ketemu = false;
+    streampos pos;
+    while(true)
+    {
+    	pos = file.tellg();
+    	if(!file.read((char*)&l, sizeof(laundry))) 
+    	{
+    		break;
+		}
+		if(strcmp(l.noTransaksi, nocari) == 0)
+		{
+            ketemu = true;
+            cout << "\nDetail Transaksi Saat Ini\n";
+            cout << "No. Transaksi : " << l.noTransaksi << endl;
+            cout << "Nama Pelanggan : " << l.namaPelanggan << endl;
+            cout << "Status Lama : " << l.status;
+
+            if(l.status[0] == 'P' || l.status[0] == 'p')
+            {
+                cout << " (Proses)\n";
+            } else if(l.status[0] == 'S' || l.status[0] == 's')
+            {
+                cout << " (Selesai)\n";
+            } else if(l.status[0] == 'D' || l.status[0] == 'd')
+            {
+                cout << " (Diambil)\n";
+            } else 
+            {
+                cout << "Anda salah input\n";
+            }
+
+            char statusbaru;
+            cout << "Masukkan Status Baru (P/S/D) : ";
+            cin >> statusbaru;
+
+            l.status[0] = statusbaru;
+            l.status[1] = '\0';
+            
+            file.clear();
+            file.seekp(pos, ios::beg);
+            file.write((char*)&l, sizeof(laundry));
+            cout << "\nTransaksi Status Berhasil Diperbarui\n";
+            break;
+        }
+        file.seekg(sizeof(tanggal), ios::cur);
+    }
+    if(!ketemu)
+    {
+        cout << "\nNo. Transaksi " << nocari << " Tidak ditemukan\n";
+    }
     file.close();
 }
