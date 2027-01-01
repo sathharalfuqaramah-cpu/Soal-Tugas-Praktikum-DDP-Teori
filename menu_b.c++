@@ -1,9 +1,8 @@
 // menu_b.c++
 #include <iostream>
-#include "menu_h.h"
-
-#include "output_h.h"
-#include "input_h.h"
+#include "menu_h.h++"
+#include "output_h.h++"
+#include "input_h.h++"
 using namespace std;
 
 void tampilkanMenu()
@@ -24,6 +23,11 @@ void tampilkanMenu()
         cout << "0. Keluar\n";
         cout << "Pilih Menu: ";
         cin >> pilihan;
+        while (pilihan < 0 || pilihan > 6)
+        {
+            cout << "Pilihan Salah! Silahkan Masukkan kembali"<<"\n";
+            cin >> pilihan;
+        }
         cout << "\n";
 
         switch (pilihan)
@@ -44,11 +48,11 @@ void tampilkanMenu()
             cariTransaksi(cuci, date, jumlahData);
             break;
         case 4:
-        	ubahstatus(cuci, date, jumlahData);
-        	jumlahData = bukaFile(cuci, date, 100);
+            ubahstatus(cuci, date, jumlahData);
+            jumlahData = bukaFile(cuci, date, 100);
             break;
         case 5:
-        	laporanharian(cuci, date, jumlahData);
+            laporanharian(cuci, date, jumlahData);
             break;
 
         case 6:

@@ -2,7 +2,7 @@
 #ifndef INPUT_H
 #define INPUT_H
 
-#include "data_h.h"
+#include "data_h.h++"
 
 void tanggalCuci(laundry *cuci, tanggal *date, int jumlahData);
 void inputCuci(laundry *cuci, tanggal *date, int jumlahData);

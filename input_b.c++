@@ -4,7 +4,7 @@
 #include <cstring>
 #include <fstream>
 #include <sstream>
-#include "input_h.h"
+#include "input_h.h++"
 
 using namespace std;
 
@@ -100,6 +100,7 @@ void inputCuci(laundry *cuci, tanggal *date, int jumlahData)
     cout << "\nLayanan: \n 1 | Cuci Saja\n 2 | Cuci & Setrika\n 3 | Cuci Saja & Cuci + Setrika\nPilih Layanan: ";
     cin >> cuci[jumlahData].pilihan;
 
+    
     if (cuci[jumlahData].pilihan < 1 || cuci[jumlahData].pilihan > 3)
     {
         do
@@ -110,6 +111,9 @@ void inputCuci(laundry *cuci, tanggal *date, int jumlahData)
         } while (cuci[jumlahData].pilihan < 1 || cuci[jumlahData].pilihan > 3);
     }
 
+
+    cuci[jumlahData].kgCuciSetrika = 0;
+    cuci[jumlahData].kgCuciSaja = 0;
     if (cuci[jumlahData].pilihan == 1) // Output : Cuci Saja
     {
         cout << "Layanan Cuci Saja\n";
